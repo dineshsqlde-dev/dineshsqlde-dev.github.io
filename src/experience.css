@@ -1,0 +1,229 @@
+input,
+textarea {
+  border-color: var(--control);
+}
+.search {
+  background: var(--panel);
+  border: 1px solid var(--control);
+  border-radius: 14px;
+  padding: 0 15px;
+  max-width: 495px;
+}
+.search:focus-within {
+  outline: 2px solid var(--accent);
+}
+.search input {
+  background: none;
+  border: 0;
+  padding: 13px 0;
+  outline: none;
+  margin: 0;
+  min-width: 0;
+}
+.search input::placeholder {
+  color: var(--sub);
+  opacity: 1;
+}
+.pipeline {
+  display: flex;
+  justify-content: space-around;
+  margin: 24px 0;
+  padding: 38px 0;
+  background:
+    radial-gradient(
+      ellipse at center,
+      color-mix(in srgb, var(--tone, #3577ff) 30%, transparent),
+      transparent 76%
+    ),
+    radial-gradient(var(--line) 1px, transparent 1px) center/12px 12px;
+  transition: 0.5s;
+}
+.snap {
+  --tone: #a467ff;
+}
+.sat {
+  --tone: #1ab797;
+}
+.tlo {
+  --tone: #17c2f6;
+}
+.pipeline li {
+  position: relative;
+  flex: 1;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+.pipeline svg {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 10px;
+  border-radius: 12px;
+  border: 1px solid var(--tone, #3577ff);
+  background: var(--panel);
+  padding: 10px;
+}
+.pipeline li + li:before {
+  content: "";
+  position: absolute;
+  top: 21px;
+  right: calc(50% + 22px);
+  width: calc(100% - 44px);
+  height: 2px;
+  background: linear-gradient(90deg, #638eff55, var(--accent), #638eff55) 0/200%;
+  animation: move 2s infinite linear;
+}
+table {
+  width: 100%;
+  font:
+    500 14px/1.4 ui-monospace,
+    Consolas,
+    monospace;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+th,
+td {
+  padding: 10px clamp(7px, 1.2vw, 18px);
+}
+th {
+  font-size: 12px;
+  background: #9485ff15;
+  color: var(--sub);
+}
+td {
+  border-top: 1px solid var(--line);
+  white-space: pre-wrap;
+}
+.demo > small,
+.demo > table {
+  margin-bottom: 22px;
+}
+.demo pre {
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 16px;
+  margin: 15px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+@media (max-width: 620px) {
+  table,
+  th {
+    font-size: 12px;
+  }
+  td,
+  th {
+    padding: 10px 4px;
+  }
+  .pipeline {
+    flex-direction: column;
+    padding: 10px 12px;
+    gap: 16px;
+  }
+  .pipeline li {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+  .pipeline svg {
+    margin: 0;
+  }
+  .pipeline li + li:before {
+    top: -16px;
+    left: 21px;
+    width: 2px;
+    height: 16px;
+  }
+}
+
+@keyframes move {
+  to {
+    background-position: 200% 0;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+.search,
+.filters,
+.tags,
+.tile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.search input {
+  flex: 1;
+}
+.filters,
+.tags {
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0;
+}
+.filters button,
+.tags span {
+  border-radius: 32px;
+  padding: 7px 13px;
+  font-size: 14px;
+  background: var(--bg);
+  border: 1px solid var(--outline);
+}
+.filters [aria-pressed="true"] {
+  background: #6050d8;
+  color: white;
+}
+.tags span {
+  padding: 5px 10px;
+  font-size: 13px;
+}
+.tool-list {
+  animation: rise 0.24s;
+}
+.tile {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition: 0.25s;
+}
+.tile:hover {
+  border-color: var(--purple);
+  translate: 0 -2px;
+}
+.demo input {
+  width: 100%;
+  display: block;
+  margin: 12px 0;
+  accent-color: var(--purple);
+}
+.contact-form label {
+  font-size: 14px;
+  font-weight: 530;
+}
+.contact-form :is(input, textarea) {
+  font-weight: 420;
+  font-size: 16px;
+  display: block;
+  background: var(--bg);
+  border: 1px solid var(--control);
+  border-radius: 10px;
+  padding: 11px;
+  margin: 6px 0 14px;
+  width: 100%;
+  resize: vertical;
+}
+.contact-form :is(input, textarea):focus {
+  outline: 2px solid var(--purple);
+}
+.contact-form fieldset {
+  min-width: 0;
+}
+.contact-form [role="status"] {
+  font-size: 14px;
+  margin-bottom: 0;
+}

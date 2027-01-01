@@ -1,0 +1,7 @@
+dist/
+node_modules/
+.qa/
+test-results/
+playwright-report/
+.env*
+.portfolio-data/
