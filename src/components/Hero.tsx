@@ -113,8 +113,8 @@ export default function Hero({ toolkit }: { toolkit: (term: string) => void }) {
             <div className="person">
               <img
                 src="/profile.webp"
-                width="680"
-                height="901"
+                width="1122"
+                height="1402"
                 alt="Dinesh Kumar Yarragudi"
               />
             </div>

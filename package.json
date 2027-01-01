@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "serve": "node server/index.mjs",
     "test": "npm --prefix tests test",
-    "check:links": "node scripts/links.mjs"
+    "check:links": "node scripts/links.mjs",
+    "sync:credentials": "node tests/sync-credentials.cjs"
   },
   "dependencies": {
     "framer-motion": "11.11.17",

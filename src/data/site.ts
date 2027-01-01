@@ -151,28 +151,54 @@ export const SKILLS: Record<string, string[]> = {
     "Logging and monitoring",
   ],
 };
-export const CERTIFICATIONS = [
+export type Certification = {
+  name: string;
+  exam: string;
+  slug: string;
+  badge: string;
+  credential_id?: string;
+};
+export const CERTIFICATIONS: Certification[] = [
+  {
+    name: "SQL AI Developer Associate",
+    exam: "DP-800",
+    slug: "sql-ai-developer-associate",
+    badge: "/microsoft-associate.svg",
+    credential_id: "129a8068b28d5d82",
+  },
   {
     name: "Fabric Data Engineer Associate",
     exam: "DP-700",
     slug: "fabric-data-engineer-associate",
     badge: "/microsoft-associate.svg",
+    credential_id: "78168BBD3BE51D65",
   },
   {
     name: "Fabric Analytics Engineer Associate",
     exam: "DP-600",
     slug: "fabric-analytics-engineer-associate",
     badge: "/microsoft-associate.svg",
+    credential_id: "443D6EB5BAAF6ABA",
   },
   {
     name: "Azure Data Fundamentals",
     exam: "DP-900",
     slug: "azure-data-fundamentals",
     badge: "/microsoft-fundamentals.svg",
+    credential_id: "9E05198CAE57F515",
   },
 ];
 export const AWARDS = ["Employee of the Quarter, 2025"];
-export const verification: Record<string, string> = {};
+
+export function credentialUrl({ credential_id, slug }: Certification) {
+  const id = credential_id?.trim();
+  return id
+    ? "https://learn.microsoft.com/en-us/users/dineshkumaryarragudi-8661/credentials/" +
+        encodeURIComponent(id)
+    : "https://learn.microsoft.com/en-us/credentials/certifications/" +
+        encodeURIComponent(slug) +
+        "/";
+}
 export const education: { school: string; degree: string; when: string }[] = [];
 export const recommendations: { quote: string; by: string; url: string }[] = [];
 export const availability: string = "";

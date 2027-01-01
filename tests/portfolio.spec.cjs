@@ -127,9 +127,16 @@ test("navigation, portrait, downloads and seven responsive widths", async ({
       hash,
     );
   }
+  const portrait = page.locator(".person img");
+  await portrait.evaluate((img) => img.decode());
+  await expect(portrait).toHaveAttribute("src", "/profile.webp");
   expect(
-    await page.locator(".person img").evaluate((img) => img.naturalWidth),
-  ).toBeGreaterThan(0);
+    await portrait.evaluate(
+      (img) =>
+        img.naturalWidth === Number(img.getAttribute("width")) &&
+        img.naturalHeight === Number(img.getAttribute("height")),
+    ),
+  ).toBe(true);
   const dl = page.waitForEvent("download");
   await page.locator(".cv").first().click();
   const file = await dl;
@@ -190,7 +197,7 @@ test("animation plays, pauses, resumes, and respects reduced motion", async ({
   await page.locator(".motion").click();
   await page.locator(".top").click();
   await expect.poll(animated).toBe(true);
-  await expect(page.locator(".stat strong b")).toHaveText(["4", "4", "2", "3"]);
+  await expect(page.locator(".stat strong b")).toHaveText(["4", "4", "2", "4"]);
 });
 
 test("hero badges, inline skill search and categories", async ({ page }) => {
@@ -359,8 +366,9 @@ test("all certifications are on the page and linked directly", async ({
 }) => {
   const section = page.locator("#credentials");
   const cards = section.locator(".credential");
-  await expect(cards).toHaveCount(3);
+  await expect(cards).toHaveCount(4);
   await expect(cards.locator(".exam")).toHaveText([
+    "DP-800",
     "DP-700",
     "DP-600",
     "DP-900",
@@ -372,20 +380,27 @@ test("all certifications are on the page and linked directly", async ({
   await page.locator('.stat a[href="#credentials"]').click();
   await expect(section.locator("h2")).toBeInViewport();
   await expect(page.locator("dialog")).toHaveCount(0);
-  const slugs = [
-    "fabric-data-engineer-associate",
-    "fabric-analytics-engineer-associate",
-    "azure-data-fundamentals",
+  const expected = [
+    ["129a8068b28d5d82", "2026-12-30"],
+    ["78168BBD3BE51D65", "2025-11-29"],
+    ["443D6EB5BAAF6ABA", "2025-04-18"],
+    ["9E05198CAE57F515", "2024-09-15"],
   ];
-  for (const [i, slug] of slugs.entries()) {
+  const schema = JSON.parse(
+    await page.locator('script[type="application/ld+json"]').textContent(),
+  );
+  expect(schema.hasCredential).toHaveLength(expected.length);
+  for (const [i, [id, date]] of expected.entries()) {
     const card = cards.nth(i);
+    const url =
+      "https://learn.microsoft.com/en-us/users/dineshkumaryarragudi-8661/credentials/" +
+      id;
     await expect(card.locator("h3")).toBeVisible();
-    await expect(card.locator("a")).toHaveAttribute(
-      "href",
-      "https://learn.microsoft.com/en-us/credentials/certifications/" +
-        slug +
-        "/",
-    );
+    await expect(card.locator("time")).toHaveAttribute("datetime", date);
+    await expect(
+      card.getByRole("link", { name: /Verify credential/ }),
+    ).toHaveAttribute("href", url);
+    expect(schema.hasCredential[i].url).toBe(url);
     await card.locator("img").evaluate((img) => img.decode());
   }
   await page.setViewportSize({ width: 375, height: 844 });

@@ -421,25 +421,31 @@ p {
   translate: calc(var(--x, 0) * -20px) calc(var(--y, 0) * -15px);
   animation: drift 12s ease-in-out infinite alternate;
 }
+/* Frame the upper body within the orbit. Keep the mask and source photo
+   at their shared aspect ratio as the portrait scales with the hero. */
 .person {
   position: absolute;
-  inset: auto auto 4% 50%;
-  width: 67%;
+  inset: 4% auto 4% 50%;
+  width: 82%;
   transform: translateX(-50%);
-  filter: drop-shadow(-7px 0 10px #b493ff36)
-    drop-shadow(7px -1px 12px #4c68ff70);
-  mask-image:
-    linear-gradient(black 68%, transparent 99%),
-    linear-gradient(90deg, transparent, #000 7% 93%, transparent);
-  mask-composite: intersect;
+  filter: drop-shadow(-6px 0 10px #b493ff30)
+    drop-shadow(6px -1px 12px #4c68ff60);
+  mask-image: radial-gradient(
+    ellipse 57% 58% at 50% 41%,
+    #000 64%,
+    transparent 100%
+  );
   animation: portrait 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
 }
 .person img {
-  display: block;
-  width: 100%;
+  position: absolute;
+  top: -5%;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: none;
+  width: 166%;
   height: auto;
   mask: url(/silhouette.svg) center/100% 100% no-repeat;
-  filter: saturate(0.76) contrast(1.04);
 }
 .stream {
   transition: translate 0.7s ease-out;
@@ -510,13 +516,6 @@ p {
 }
 .light .mast:before {
   opacity: 0.72;
-}
-.light .person {
-  mask-image: radial-gradient(
-    ellipse 62% 55% at 50% 44%,
-    black 65%,
-    transparent 100%
-  );
 }
 .light .halo,
 .light .stream {

@@ -4,7 +4,7 @@ import {
   LINKS,
   skillIcons,
   CERTIFICATIONS,
-  verification,
+  credentialUrl,
 } from "../src/data/site.ts";
 const html = await readFile("dist/index.html", "utf8");
 const local = new Set([
@@ -27,11 +27,7 @@ console.log(local.size + " local assets found");
 const links = [
   LINKS.github,
   LINKS.linkedin,
-  ...CERTIFICATIONS.map(
-    ({ slug: s }) =>
-      verification[s] ||
-      "https://learn.microsoft.com/en-us/credentials/certifications/" + s + "/",
-  ),
+  ...CERTIFICATIONS.map(credentialUrl),
   process.env.VITE_BOOKING_URL,
 ].filter(Boolean);
 await Promise.all(
