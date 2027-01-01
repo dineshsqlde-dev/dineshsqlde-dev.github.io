@@ -1,8 +1,69 @@
-import Reveal from './Reveal'
-const focus=['Data engineering and pipeline development','Lakehouse architecture and medallion design','Data modelling and warehouse design','Database migration and modernization','Data quality, reconciliation and reliability','Analytics-ready data delivery']
-export default function About(){
- return <section id="about" className="py-28 border-t border-line"><div className="wrap grid md:grid-cols-12 gap-12">
-  <Reveal className="md:col-span-7"><h2 className="font-display font-bold text-4xl md:text-6xl leading-[1.05]">Turning complex data into dependable foundations.</h2>
-   <p className="mt-8 text-mute text-lg max-w-xl leading-relaxed">I’m a Data Engineer and Data Modeller based in Hyderabad. My work sits between raw source systems and the reports people rely on: getting data in, shaping it into clean models, and proving it matches.</p></Reveal>
-  <Reveal delay={.15} className="md:col-span-5 md:pt-4"><ul className="divide-y divide-line border-y border-line">{focus.map(f=><li key={f} className="py-4 flex gap-3"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-acc shrink-0"/>{f}</li>)}</ul></Reveal>
- </div></section>}
+import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { JOBS, SERVICES, education, recommendations } from "../data/site";
+import { resume } from "../config";
+import { Resume } from "./Contact";
+
+export default function About() {
+  return (
+    <section id="about" className="band" aria-labelledby="about-title">
+      <div className="wrap bio">
+        <div>
+          <div className="eyebrow">About me</div>
+          <h2 id="about-title">From source to report.</h2>
+          <p>
+            I’m Dinesh Kumar Yarragudi, a data engineer based in Hyderabad. I
+            build pipelines and data models for teams that need to trace a
+            number in a report back to its source.
+          </p>
+          <p>
+            My work spans database migrations, reconciliation and lakehouse
+            design. I use Microsoft Fabric, Azure Data Factory and Spark to turn
+            raw records into data people can use in Power BI.
+          </p>
+          <div className="resume-actions">
+            <Resume />
+            <a className="text" href={resume}>
+              View PDF <ArrowUpRight />
+            </a>
+          </div>
+        </div>
+        <div className="career">
+          <h3 id="experience">Experience</h3>
+          <ol className="timeline">
+            {JOBS.map((j) => (
+              <li key={j.co}>
+                <span>{j.when}</span>
+                <h4>{j.role}</h4>
+                <p>{j.co}</p>
+              </li>
+            ))}
+          </ol>
+          {!!education.length && <h3>Education</h3>}
+          {education.map((e) => (
+            <p key={e.school}>
+              {e.degree} · {e.school} · {e.when}
+            </p>
+          ))}
+          <details id="services">
+            <summary>
+              Areas of expertise <ChevronDown />
+            </summary>
+            <dl>
+              {SERVICES.map((s) => (
+                <div key={s.t}>
+                  <dt>{s.t}</dt>
+                  <dd>{s.d}</dd>
+                </div>
+              ))}
+            </dl>
+          </details>
+          {recommendations.map((r) => (
+            <blockquote key={r.url}>
+              {r.quote} <a href={r.url}>{r.by}</a>
+            </blockquote>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

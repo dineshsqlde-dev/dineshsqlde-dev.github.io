@@ -10,7 +10,11 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20, cache: npm }
       - run: npm ci
+      - run: npm run typecheck
       - run: npm run build
+        env:
+          VITE_API_URL: ${{ vars.PORTFOLIO_API_URL }}
+          VITE_BOOKING_URL: ${{ vars.PORTFOLIO_BOOKING_URL }}
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist }
   deploy:
